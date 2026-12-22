@@ -72,6 +72,12 @@ button:not(:disabled):active{transform:scale(.97)}
 .shake{animation:shake .5s}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.bigcard.black{background:#0d0d0d;border:2px solid #4a4a4a;box-shadow:0 10px 30px rgba(0,0,0,.55);color:#fff}
+.whitebtn{width:100%;text-align:left;background:#f6efe6;color:#1d1814;border:3px solid transparent;font-size:18px;padding:14px;font-weight:600;line-height:1.25}
+.whitebtn.sel{border-color:var(--acc);background:#fff1e2}
+.whitebtn[disabled]{opacity:1;cursor:default}
+.mini{font-size:14px;color:var(--mut);margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -219,7 +225,172 @@ const SPICY = [
 "Quem já mentiu a idade, o nome e o emprego no mesmo date?",
 "Quem tem mais cara de quem já foi pego no flagra?"
 ];
-const ALL = CARDS.concat(CARDS_MAIS, SPICY), NORMAL_N = CARDS.length + CARDS_MAIS.length;
+
+const CARDS_MAIS2 = [
+"Quem já mandou áudio no grupo achando que era conversa privada?",
+"Quem ia pedir desconto até no caixão?",
+"Quem sempre diz 'vou só ali' e some por duas horas?",
+"Quem tem mais cara de quem fala com planta?",
+"Quem ia dar um golpe no próprio aniversário?",
+"Quem já fingiu estar de dieta pra comer escondido?",
+"Quem tem o pior senso de direção e a maior certeza?",
+"Quem ia ser preso por causa de um meme?",
+"Quem ia aceitar um desafio de comer pimenta e se arrepender no mesmo segundo?",
+"Quem ia chorar mais num casamento de desconhecidos?",
+"Quem conta vantagem de uma coisa que nunca fez?",
+"Quem já foi pedir desculpas e acabou brigando de novo?",
+"Quem escolheria o jogo de tabuleiro mais longo da história?",
+"Quem ia achar uma carteira e ficar três dias pensando se devolve?",
+"Quem mais merece o troféu de pior motorista do grupo?",
+"Quem já se escondeu no banheiro pra fugir de uma conversa?",
+"Quem ia viver de rifa e vaquinha?",
+"Quem seria o primeiro a ser abduzido por alienígenas e agradecer?",
+"Quem tem mais cara de quem mente currículo?",
+"Quem ia cantar parabéns mais alto e mais desafinado?",
+"Quem seria o pior detetive do mundo?",
+"Quem ia ganhar na loteria e perder o bilhete?",
+"Quem tem a maior coleção de abas abertas no celular?",
+"Quem fala 'chego em cinco minutos' e demora uma hora?",
+"Quem ia ser expulso de um spa por escândalo?",
+"Quem tem a pior mania na hora de dormir?",
+"Quem ia trocar de nome e de cidade depois de uma vergonha?",
+"Quem ia se meter num negócio de criptomoeda por causa de um vídeo?",
+"Quem é capaz de furar o próprio pneu só pra faltar no compromisso?",
+"Quem tem mais cara de quem já chorou vendo vídeo de cachorro?",
+"Quem ia dar spoiler do final do ano dizendo que é só 'um palpite'?",
+"Quem conta mais mentira em primeiro encontro?",
+"Quem ia ficar com ciúme do próprio cachorro?",
+"Quem está há mais tempo devendo um favor pra todo mundo?",
+"Quem é o rei do 'esqueci de avisar'?",
+"Quem ia fazer festa surpresa e estragar a surpresa?",
+"Quem tem mais fotos de comida do que de gente?",
+"Quem ia ser o primeiro a dormir num show?",
+"Quem ia entrar em coma alcoólico com suco de uva?",
+"Quem tem a mania de responder 'depois eu vejo' a tudo?"
+];
+const SPICY2 = [
+"Quem já ficou com alguém só por causa do carro?",
+"Quem ia aceitar um convite de swing só pela curiosidade?",
+"Quem seria o pior em esconder marca de chupão?",
+"Quem tem mais cara de quem tem vídeo comprometedor guardado?",
+"Quem ia fazer topless na praia pra ganhar uma aposta?",
+"Quem já fingiu orgasmo e fez questão de contar?",
+"Quem seria o campeão num concurso de pegação?",
+"Quem ia ser pego no flagra pela sogra?",
+"Quem tem a pior fama no motel da cidade?",
+"Quem já apagou o histórico às pressas por motivo vergonhoso?",
+"Quem ia mandar mensagem 'tá acordada?' pra três pessoas ao mesmo tempo?",
+"Quem tem mais histórias que não pode contar na frente dos pais?",
+"Quem ia terminar um namoro por mensagem de voz?",
+"Quem já fez algo ousado num lugar público e se arrependeu?",
+"Quem tem o gosto mais duvidoso pra parceiro?",
+"Quem ia fingir que é solteiro só pra ganhar um beijo?",
+"Quem já deu em cima do garçom na frente do namorado?",
+"Quem ia se jogar num banho de espuma com desconhecidos?",
+"Quem fica mais perigoso depois da terceira dose?",
+"Quem já foi expulso de uma balada por beijar demais?"
+];
+const BLACK = [
+"O que ninguém quer ouvir às 3 da manhã? ____",
+"Meu maior arrependimento: ____",
+"No meu velório vão tocar ____",
+"O que eu sempre escondo da minha mãe? ____",
+"Eu não sou rico, mas tenho ____",
+"O que arruinou o meu casamento? ____",
+"Minha terapeuta diz que meu problema é ____",
+"O que tem dentro da minha geladeira? ____",
+"Qual é o meu superpoder secreto? ____",
+"Pra sobreviver ao apocalipse zumbi eu vou levar ____",
+"O que eu encontrei no bolso depois da festa? ____",
+"A coisa mais constrangedora que já me aconteceu foi ____",
+"O motorista do Uber parou o carro e me mostrou ____",
+"Na ceia de Natal, minha tia trouxe ____",
+"Pra ficar famoso na internet, eu vou fazer vídeo com ____",
+"Meu pet de estimação ama ____",
+"O que eu vou pedir pro Papai Noel este ano? ____",
+"Quando eu era criança, eu me borrava de medo ao ver ____",
+"Qual é o segredo do meu sucesso? ____",
+"O que vai estragar a minha festa de aniversário? ____",
+"O que eu postaria se não tivesse medo de ser cancelado? ____",
+"Fui expulso do bar por tentar vender ____",
+"O que mais bombava no grupo da família? ____",
+"No primeiro encontro, nunca fale sobre ____",
+"Minha avó guarda no armário ____",
+"A nova promoção do mercado: leve ____ e pague um.",
+"O que eu levaria pra uma ilha deserta? ____",
+"O que me deixa acordado à noite? ____",
+"Meu ex me deixou quando descobriu ____",
+"O que o meu chefe me pediu pra fazer no sábado? ____",
+"A única coisa que eu sei fazer bem é ____",
+"Eu juro que não fui eu: foi ____",
+"O próximo filme de terror vai ser sobre ____",
+"O que eu mais falo dormindo? ____",
+"Nunca confie em quem coleciona ____",
+"O que a polícia achou no meu porta-malas? ____",
+"Na minha lua de mel, a gente passou o tempo todo com ____",
+"O que eu faria com um milhão de reais? Comprar ____",
+"A melhor desculpa pra faltar ao trabalho é ____",
+"O que está escrito na minha tatuagem? ____",
+"O sabor de sorvete mais esquisito do mundo: ____",
+"Na minha lápide vai estar escrito: ____",
+"A minha playlist de treino só tem ____",
+"O que me fez ser banido do grupo do condomínio? ____",
+"Pra impressionar a sogra eu levei ____",
+"O que toda festa de formatura precisa ter? ____",
+"O que o astronauta viu na Lua? ____",
+"Eu fui processado por ter roubado ____",
+"O que o gato do vizinho me trouxe de presente? ____",
+"Se eu fosse presidente, a primeira lei seria proibir ____"
+];
+const BLACK_SPICY = [
+"O que eu escondo embaixo da cama? ____",
+"Meu ex nunca me perdoou por ter mandado ____ pro grupo errado.",
+"No meu primeiro beijo eu senti ____",
+"O que a gente achou no motel? ____",
+"Meu crush me chamou pra ver ____ lá em casa.",
+"A pior coisa pra ouvir na cama é ____",
+"Eu fui pego no flagra com ____",
+"O que eu mais pesquisei no modo anônimo? ____",
+"Meu vício secreto é ____",
+"O melhor jeito de acabar um date é ____",
+"Na minha noite de sexta, eu quero ____",
+"A tatuagem que eu fiz bêbado foi ____"
+];
+const WHITE = [
+"o meu ex","uma sogra desconfiada","um boleto atrasado","meia dúzia de cervejas","o grupo da família","um pastor alemão furioso",
+"uma vaquinha que nunca chegou","um áudio de 7 minutos","o último pedaço de pizza","uma tia que manda corrente","um primo que vende curso",
+"a minha ressaca de domingo","o pagode no volume máximo","um tapa de leve","uma dancinha no TikTok","o meu histórico de pesquisa",
+"uma cobra de estimação","um churrasco sem carne","o cheiro do metrô às 6 da tarde","um boy lixo","uma coach motivacional",
+"o crachá do trabalho","uma tia fofoqueira","o Wi-Fi do vizinho","uma dívida no cartão","um pão de queijo gigante",
+"uma ex que sabe demais","um peixe falante","o síndico do prédio","uma selfie com a cara inchada","a carteirinha da academia que eu nunca uso",
+"um unicórnio endividado","uma intimação do tribunal","um sofá forrado de plástico","o 'visto' sem resposta","um bolo de aniversário esquecido",
+"um rodízio de pizza","o meu cunhado coach","um foguete caseiro","uma mãe com chinelo na mão","o último capítulo da novela",
+"um esquema de pirâmide","o Papai Noel bêbado","meu travesseiro favorito","um buquê de flores murchas","a minha dignidade",
+"uma briga por causa de estacionamento","o segurança do shopping","um pote de sorvete às 2 da manhã","um vídeo que eu não devia ter mandado","o meu terapeuta",
+"um jacaré na piscina","uma cerveja quente","a vizinha do 302","uma camiseta de formatura de 2009","o pedreiro do vizinho",
+"um padre meio desconfiado","uma banda de forró","um amigo que nunca paga a conta","a fila do banco","um sapato apertado",
+"uma pizza de strogonoff","o carro quebrado do meu pai","um papagaio que fala palavrão","um grupo de WhatsApp com 400 pessoas","uma plantinha que eu matei",
+"a minha sogra no viva-voz","um carnaval fora de época","uma bike sem freio","o meu antigo MSN","uma conta de luz de 900 reais",
+"um jantar com os pais dela","um discurso de casamento sem fim","um vácuo de três dias","uma coleção de cuecas furadas","o churrasqueiro bêbado",
+"uma tosse que não passa","a banda do meu primo","um boleto de IPVA","um cachorro-quente de carrinho","uma bolsa de grife falsificada",
+"o professor de crossfit","uma abelha raivosa","a voz do GPS","um sorteio fraudado","dois litros de guaraná",
+"uma trend perigosa","o sofá da minha mãe","um samba-enredo","uma Black Friday cheia de fraudes","a dona Maria do 4º andar",
+"um carro de som","uma fatura que eu não reconheço","o rei do camarote","uma ressaca moral","o último gole",
+"a minha cara de paisagem","um cheque sem fundo","o cheiro de churrasco do vizinho","um primo que só aparece em velório","uma dancinha constrangedora",
+"o aniversário do meu ex","um pastel de feira","uma agenda lotada de compromissos inúteis","meu cabelo depois da chuva","uma banda cover de Legião",
+"o vizinho de furadeira","uma carta de amor sem destinatário","um taxista filósofo","um colchão de casal pra uma pessoa só","a tia do café",
+"uma fila de 3 horas","o galo do vizinho","um bode no elevador","uma lasanha de ontem","um cartão de crédito estourado",
+"uma foto minha dormindo","uma crise existencial","uma ex-namorada vingativa","o nome do ex tatuado","a playlist do Spotify da minha prima",
+"uma mala cheia de nada","um pinguim fugitivo","o último ônibus da noite","um grito sem motivo"
+];
+const WHITE_SPICY = [
+"uma noite de motel","um nude vazado","o grupo 'só os brothers'","uma camisinha vencida","uma cantada horrível",
+"um beijo de língua no carnaval","o meu histórico do modo anônimo","o ex que volta de madrugada","um brinquedinho adulto na bagagem de mão","uma ficada de uma noite só",
+"a minha cueca da sorte","um Tinder cheio de golpistas","uma sessão de fotos duvidosa","um date que virou três","um massagista animado demais",
+"um beijo triplo","uma festa do pijama exagerada","uma calcinha esquecida no sofá","um cara que só manda 'oi, sumido'","uma mensagem de 'tá acordado?' às 4 da manhã",
+"uma sacanagem de verão","um strip-tease de vovó","o pior beijo da minha vida"
+];
+const ALL = CARDS.concat(CARDS_MAIS, CARDS_MAIS2, SPICY, SPICY2), NORMAL_N = CARDS.length + CARDS_MAIS.length + CARDS_MAIS2.length;
 /* ---------- utilidades ---------- */
 const $app = document.getElementById("app");
 const TARGET = 5, MAXP = 22;
@@ -274,8 +445,8 @@ const muteBtn=h("button",{class:"mute","aria-label":"Som",onclick:()=>{ MUTED=!M
 document.body.append(muteBtn);
 let lastKey="";
 function onPhase(s){
-  if(s.phase==="vote"){ sfx("card"); buzz(30); }
-  else if(s.phase==="reveal"){ sfx("reveal"); buzz([40,40,40]); }
+  if(s.phase==="vote"||s.phase==="fplay"){ sfx("card"); buzz(30); }
+  else if(s.phase==="reveal"||s.phase==="freveal"||s.phase==="fjudge"){ sfx("reveal"); buzz([40,40,40]); }
   else if(s.phase==="end"){ sfx("win"); buzz([80,60,80,60,200]); confetti(); }
 }
 
@@ -288,10 +459,12 @@ if(!PID_TEST) LS.set("adm_id", ME.id);
 let code=null, room=null, players={}, amHost=false, ws=null, serverConn=null;
 const hostConns = new Map();          // conexão -> id do jogador (só no anfitrião)
 let busy=false, homeError="";
+let myHand=[], selIdx=-1;                 // F.D.S.: minha mão (privada) e a carta tocada
+let hands={}, whiteDeck=[], blackDeck=[], subs={}, optAuthors=[];   // F.D.S.: segredos do anfitrião
 const isHost = () => amHost;
 
 function setMe(n){ ME.name=n.slice(0,16); LS.set("adm_name",ME.name); }
-function applyState(s){ const k=s.phase+":"+s.round; const ch=k!==lastKey; lastKey=k; room=s; players=s.players||{}; render(); if(ch) onPhase(s); }
+function applyState(s){ const k=s.phase+":"+s.round; const ch=k!==lastKey; lastKey=k; if(ch) selIdx=-1; room=s; players=s.players||{}; render(); if(ch) onPhase(s); }
 
 /* ---------- rede ----------
    Todo mundo fala com o servidor (server.js) por WebSocket; ele repassa as mensagens
@@ -336,7 +509,7 @@ async function createRoom(name){
     });
     code=c; amHost=true; busy=false;
     onWs=hostWs;
-    const S={host:ME.id, phase:"lobby", round:0, card:"", used:[], scores:{}, result:null, target:TARGET, spicy:false, players:{}};
+    const S={host:ME.id, phase:"lobby", round:0, card:"", used:[], scores:{}, result:null, target:TARGET, spicy:false, game:"amigos", f:null, players:{}};
     S.players[ME.id]={name:ME.name, vote:null, offline:false};
     room=S; players=S.players; render();
   }catch(e){ try{w&&w.close()}catch(_){} ws=null; busy=false; homeError=netErr(e); render(); }
@@ -364,12 +537,14 @@ function hostMsg(conn,msg){
       if(Object.keys(S.players).length>=MAXP) return send(conn,{t:"deny",reason:"Sala cheia (máx. 22)."});
       S.players[id]={name,vote:null,offline:false};
     }else{ ex.name=name; ex.offline=false; }
-    hostConns.set(conn,id); commit(); return;
+    hostConns.set(conn,id); commit(); if(S.game==="fds"&&hands[id]) sendHand(id); return;
   }
   const pid=hostConns.get(conn); if(!pid||!S.players[pid]) return;
   if(msg.t==="vote"){
     if(S.phase==="vote" && S.players[msg.target]) S.players[pid].vote={round:S.round,target:msg.target};
     commit();
+  }else if(msg.t==="play"){ fdsPlay(pid,msg.i);
+  }else if(msg.t==="pick"){ fdsPick(pid,msg.k);
   }else if(msg.t==="leave"){
     delete S.players[pid]; hostConns.delete(conn); try{conn.close()}catch(e){} commit();
   }
@@ -412,6 +587,7 @@ async function joinRoom(name,c){
         const d=m.data;
         if(d.t==="deny"){ clearTimeout(t); res({deny:d.reason}); }
         else if(d.t==="state"){ if(first){ first=false; clearTimeout(t); res({ok:true}); } applyState(d.S); }
+        else if(d.t==="hand"){ myHand=Array.isArray(d.cards)?d.cards:[]; render(); }
         else if(d.t==="closed"){ leaveLocal("A sala foi encerrada."); }
       };
       conn.send({t:"join",id:ME.id,name:ME.name});
@@ -425,7 +601,7 @@ async function joinRoom(name,c){
 function leaveLocal(msg){
   try{ if(amHost) for(const conn of hostConns.keys()) send(conn,{t:"closed"}); }catch(e){}
   const w=ws; ws=null; onWs=null; setTimeout(()=>{ try{w&&w.close()}catch(e){} },120);
-  serverConn=null; hostConns.clear(); guests.clear(); lastKey=""; code=null; room=null; players={}; amHost=false;
+  serverConn=null; hostConns.clear(); guests.clear(); lastKey=""; myHand=[]; selIdx=-1; hands={}; whiteDeck=[]; blackDeck=[]; subs={}; optAuthors=[]; code=null; room=null; players={}; amHost=false;
   homeError=msg||""; render();
 }
 function leave(){
@@ -437,9 +613,10 @@ const ids = () => Object.keys(players).sort((a,b)=>(players[a].name||"").localeC
 const nameOf = id => (players[id]&&players[id].name) || "(saiu)";
 
 /* ---------- regras (só o anfitrião roda) ---------- */
-function startGame(){ if(ids().length<3) return toast("Precisa de pelo menos 3 jogadores."); nextRound(); }
+function startGame(){ if(ids().length<3) return toast("Precisa de pelo menos 3 jogadores."); if(room.game==="fds") return fdsStart(); nextRound(); }
 function nextRound(){
   if(!amHost) return;
+  if(room.game==="fds") return fdsRound();
   const S=room; let used=(S.used||[]).slice();
   const all=ALL.map((_,i)=>i).filter(i=>S.spicy||i<NORMAL_N);
   let pool=all.filter(i=>!used.includes(i));
@@ -458,9 +635,88 @@ function allVoted(){
   return list.every(id=>{ const v=players[id].vote; return v&&v.round===room.round&&players[v.target]; });
 }
 function hostCheck(){
-  if(!amHost||!room||room.phase!=="vote") return;
-  if(allVoted()) doReveal();
+  if(!amHost||!room) return;
+  if(room.phase==="vote"){ if(allVoted()) doReveal(); }
+  else if(room.phase==="fplay"){
+    const need=ids().filter(id=>id!==room.f.judge&&!players[id].offline);
+    if(need.length&&need.every(id=>room.f.submitted[id])) toJudge();
+  }
 }
+
+/* ---------- F.D.S. (carta preta + respostas + juiz) ---------- */
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function fdsPools(){ const sp=room.spicy; return {B:BLACK.concat(sp?BLACK_SPICY:[]), W:WHITE.concat(sp?WHITE_SPICY:[])}; }
+function drawWhite(){
+  if(!whiteDeck.length){
+    const used=new Set(); Object.values(hands).forEach(hd=>hd.forEach(t=>used.add(t))); Object.values(subs).forEach(t=>used.add(t));
+    whiteDeck=shuffle(fdsPools().W.filter(t=>!used.has(t)));
+  }
+  return whiteDeck.pop();
+}
+function sendHand(id){
+  if(id===ME.id){ myHand=(hands[id]||[]).slice(); return; }
+  for(const [conn,pid] of hostConns) if(pid===id) send(conn,{t:"hand",cards:hands[id]||[]});
+}
+function dealAll(){
+  for(const id of ids()){
+    const hd=hands[id]=hands[id]||[];
+    while(hd.length<7){ const c=drawWhite(); if(c===undefined) break; hd.push(c); }
+    sendHand(id);
+  }
+}
+function fdsStart(){
+  const n=ids().length;
+  if(n<3) return toast("Precisa de pelo menos 3 jogadores.");
+  if(n>12) return toast("O F.D.S. aceita até 12 jogadores.");
+  room.scores={}; room.round=0; hands={}; whiteDeck=[]; subs={}; optAuthors=[];
+  blackDeck=shuffle(fdsPools().B.slice()); room.f={judge:null};
+  fdsRound();
+}
+function fdsRound(){
+  const S=room;
+  if(!blackDeck.length) blackDeck=shuffle(fdsPools().B.slice());
+  const list=ids().filter(id=>!players[id].offline);
+  const k=list.indexOf(S.f&&S.f.judge);
+  const judge=list[(k+1)%list.length];
+  subs={}; optAuthors=[]; dealAll();
+  S.f={judge, black:blackDeck.pop(), submitted:{}, opts:null, reveal:null};
+  S.phase="fplay"; S.round=(S.round||0)+1; commit();
+}
+function giveBackSubs(){ for(const [pid,t] of Object.entries(subs)){ (hands[pid]=hands[pid]||[]).push(t); sendHand(pid); } subs={}; optAuthors=[]; }
+function fdsSkip(){
+  if(!amHost||room.phase!=="fplay") return;
+  giveBackSubs(); if(!blackDeck.length) blackDeck=shuffle(fdsPools().B.slice());
+  room.f.black=blackDeck.pop(); room.f.submitted={}; room.round++; commit();
+}
+function fdsNewJudge(){
+  if(!amHost||(room.phase!=="fplay"&&room.phase!=="fjudge")) return;
+  giveBackSubs(); fdsRound();
+}
+function fdsPlay(pid,i){
+  const S=room; if(S.phase!=="fplay"||S.f.judge===pid||S.f.submitted[pid]) return;
+  const hd=hands[pid]; if(!hd||!Number.isInteger(i)||i<0||i>=hd.length) return;
+  subs[pid]=hd.splice(i,1)[0]; S.f.submitted[pid]=true; sendHand(pid); commit();
+}
+function toJudge(){
+  const entries=shuffle(Object.entries(subs)); if(!entries.length) return;
+  optAuthors=entries.map(e=>e[0]); room.f.opts=entries.map(e=>e[1]); room.phase="fjudge";
+}
+function fdsForce(){
+  if(!amHost||room.phase!=="fplay") return;
+  if(!Object.keys(subs).length) return toast("Ninguém enviou ainda.");
+  toJudge(); commit();
+}
+function fdsPick(pid,k){
+  const S=room; if(S.phase!=="fjudge"||S.f.judge!==pid||!Number.isInteger(k)||k<0||k>=optAuthors.length) return;
+  const w=optAuthors[k]; S.scores[w]=(S.scores[w]||0)+1;
+  S.f.reveal={winner:w,k,authors:optAuthors.slice()};
+  S.phase=S.scores[w]>=(S.target||TARGET)?"end":"freveal"; commit();
+}
+function sendPlay(){
+  const i=selIdx; if(i<0) return; selIdx=-1; sfx("vote"); buzz(20);
+  if(amHost) fdsPlay(ME.id,i); else if(serverConn) send(serverConn,{t:"play",i});
+}
+function pickOpt(k){ sfx("vote"); buzz(20); if(amHost) fdsPick(ME.id,k); else if(serverConn) send(serverConn,{t:"pick",k}); }
 function doReveal(){
   const S=room, tally={}, votes={};
   ids().forEach(id=>{ const v=S.players[id].vote; if(v&&v.round===S.round&&S.players[v.target]){ votes[id]=v.target; tally[v.target]=(tally[v.target]||0)+1; } });
@@ -471,6 +727,7 @@ function doReveal(){
   S.phase=over?"end":"reveal"; S.result={tally,votes,winners};
 }
 function revealNow(){ if(amHost&&room.phase==="vote"){ doReveal(); commit(); } }
+function setGame(g){ if(amHost&&room.phase==="lobby"){ room.game=g; commit(); } }
 function setSpicy(v){ if(amHost&&room.phase==="lobby"){ room.spicy=!!v; commit(); } }
 function setTarget(n){ if(amHost&&room.phase==="lobby"){ room.target=n; commit(); } }
 function inviteLink(){ return (/^https?:$/.test(location.protocol)?location.origin+location.pathname:"")+"?sala="+code; }
@@ -480,7 +737,7 @@ async function copyInvite(){
 }
 function playAgain(){
   if(!amHost) return;
-  Object.assign(room,{phase:"lobby",round:0,card:"",used:[],scores:{},result:null});
+  Object.assign(room,{phase:"lobby",round:0,card:"",used:[],scores:{},result:null,f:null}); hands={}; whiteDeck=[]; blackDeck=[]; subs={}; optAuthors=[]; myHand=[];
   Object.values(room.players).forEach(p=>p.vote=null);
   commit();
 }
@@ -524,7 +781,9 @@ function lobbyView(){
       h("button",{class:"alt",style:"width:100%;margin-top:8px",onclick:copyInvite},"📋 Copiar link de convite")),
     h("div",{class:"panel"},h("div",{class:"round"},n+" jogador"+(n===1?"":"es")),playerList()),
     h("div",{class:"panel"},
-      h("div",{class:"opt"},h("label",{},"Cartas pra vencer"),h("div",{class:"chips"},[3,5,7].map(v=>chip(String(v),(room.target||TARGET)===v,()=>setTarget(v))))),
+      h("div",{class:"opt"},h("label",{},"Jogo"),h("div",{class:"chips"},chip("Amigos de Merda",room.game!=="fds",()=>setGame("amigos")),chip("F.D.S.",room.game==="fds",()=>setGame("fds")))),
+      room.game==="fds"&&h("p",{class:"mini"},"F.D.S.: o juiz da rodada lê a carta preta, os outros mandam a resposta mais engraçada da própria mão. Funciona melhor com 4 a 12 jogadores."),
+      h("div",{class:"opt"},h("label",{},room.game==="fds"?"Pontos pra vencer":"Cartas pra vencer"),h("div",{class:"chips"},[3,5,7].map(v=>chip(String(v),(room.target||TARGET)===v,()=>setTarget(v))))),
       h("div",{class:"opt"},h("label",{},"Baralho"),h("div",{class:"chips"},chip("Normal",!room.spicy,()=>setSpicy(false)),chip("🌶️ Sacana (+18)",!!room.spicy,()=>setSpicy(true)))),
       !host&&h("p",{class:"hint",style:"margin:8px 0 0"},"Só o anfitrião muda as opções.")),
     host
@@ -573,6 +832,7 @@ function revealView(){
   );
 }
 function endView(){
+  if(room.game==="fds") return fdsEndView();
   const sc=room.scores||{}, max=Math.max(0,...Object.values(sc));
   const losers=Object.keys(sc).filter(k=>sc[k]===max);
   return h("div",{},
@@ -584,6 +844,70 @@ function endView(){
     h("button",{class:"ghost",onclick:leave},isHost()?"Encerrar sala":"Sair")
   );
 }
+
+function fillBlack(b,t){
+  const i=b.indexOf("____"); if(i<0) return b+" "+t;
+  const pre=b.slice(0,i), post=b.slice(i+4);
+  const cap=/(^|[?:.!]\s*)$/.test(pre);
+  return pre+(cap?t.charAt(0).toUpperCase()+t.slice(1):t)+post;
+}
+function leaveBtn(){ return h("button",{class:"ghost",onclick:leave},isHost()?"Encerrar sala":"Sair"); }
+function fplayView(){
+  const f=room.f, judge=f.judge, iJudge=judge===ME.id;
+  const need=ids().filter(id=>id!==judge).length, done=Object.keys(f.submitted).length, mine=!!f.submitted[ME.id];
+  return h("div",{},
+    h("div",{class:"round"},"Rodada "+room.round+" · juiz: "+nameOf(judge)+(iJudge?" (você)":"")+" · enviaram "+done+"/"+need),
+    h("div",{class:"bar"},h("i",{style:"width:"+(need?100*done/need:0)+"%"})),
+    h("div",{class:"bigcard black"},f.black),
+    iJudge ? h("p",{class:"hint"},"Você é o juiz desta rodada. Espere as respostas e escolha a mais engraçada.")
+    : mine ? h("p",{class:"hint"},"Resposta enviada! Esperando os outros…")
+    : h("div",{},
+        h("p",{class:"hint",style:"margin:6px 0 10px"},"Toque na carta que completa a frase:"),
+        h("div",{class:"stack"},myHand.map((t,i)=>h("button",{class:"whitebtn"+(selIdx===i?" sel":""),onclick:()=>{ selIdx=i; sfx("tick"); render(); }},t))),
+        h("button",{style:"width:100%;margin-top:12px",disabled:selIdx<0||selIdx>=myHand.length,onclick:sendPlay},"Enviar resposta")),
+    isHost()&&h("div",{class:"row",style:"margin-top:14px"},
+      h("button",{class:"alt",onclick:fdsSkip},"⏭ Pular carta"),
+      h("button",{class:"alt",onclick:fdsForce},"Fechar rodada")),
+    isHost()&&h("button",{class:"ghost",onclick:fdsNewJudge},"Juiz sumiu? Passar a vez"),
+    leaveBtn());
+}
+function fjudgeView(){
+  const f=room.f, iJudge=f.judge===ME.id;
+  return h("div",{},
+    h("div",{class:"round"},"Rodada "+room.round+" · "+(iJudge?"escolha a mais engraçada":nameOf(f.judge)+" está escolhendo…")),
+    h("div",{class:"bigcard black"},f.black),
+    h("div",{class:"stack"},f.opts.map((t,k)=>h("button",{class:"whitebtn",disabled:!iJudge,onclick:()=>pickOpt(k)},t))),
+    !iJudge&&h("p",{class:"hint"},"Só o juiz escolhe. Prepare a risada."),
+    isHost()&&h("button",{class:"ghost",onclick:fdsNewJudge},"Juiz sumiu? Passar a vez"),
+    leaveBtn());
+}
+function fdsResult(){
+  const f=room.f, r=f.reveal;
+  return h("div",{},
+    h("div",{class:"bigcard black"},fillBlack(f.black,f.opts[r.k])),
+    h("div",{class:"win"},nameOf(r.winner)),
+    h("p",{class:"hint",style:"margin-top:0"},"levou a rodada · juiz: "+nameOf(f.judge)),
+    h("div",{class:"panel votes"},f.opts.map((t,k)=>h("div",{style:"animation-delay:"+(k*0.18)+"s"},h("b",{},nameOf(r.authors[k]))," → ",t,k===r.k?" 🏆":""))),
+    h("div",{class:"panel"},h("div",{class:"round"},"Placar"),playerList(scoreBadge)));
+}
+function frevealView(){
+  return h("div",{},
+    h("div",{class:"round"},"Rodada "+room.round+" · resultado"),
+    fdsResult(),
+    isHost()?h("button",{style:"width:100%",onclick:nextRound},"Próxima rodada"):h("p",{class:"hint"},"Esperando o anfitrião…"),
+    leaveBtn());
+}
+function fdsEndView(){
+  const sc=room.scores||{}, max=Math.max(0,...Object.values(sc));
+  const top=Object.keys(sc).filter(k=>sc[k]===max);
+  return h("div",{},
+    h("div",{class:"crown"},"🏆😂"),
+    h("div",{class:"win"},top.map(nameOf).join(" e ")+" é o mais engraçado da mesa!"),
+    h("p",{class:"hint"},"Fez "+max+" pontos. Os outros que se conformem."),
+    fdsResult(),
+    isHost()?h("button",{style:"width:100%",onclick:playAgain},"Jogar de novo"):h("p",{class:"hint"},"Esperando o anfitrião…"),
+    leaveBtn());
+}
 function render(){
   const active=document.activeElement;
   if(!code){
@@ -591,7 +915,8 @@ function render(){
     $app.replaceChildren(homeView()); return;
   }
   if(!room){ $app.replaceChildren(h("div",{},h("h1",{},"Conectando…"))); return; }
-  const view = room.phase==="lobby"?lobbyView():room.phase==="vote"?voteView():room.phase==="reveal"?revealView():endView();
+  const V={lobby:lobbyView,vote:voteView,reveal:revealView,end:endView,fplay:fplayView,fjudge:fjudgeView,freveal:frevealView};
+  const view=(V[room.phase]||lobbyView)();
   $app.replaceChildren(view);
 }
 window.addEventListener("beforeunload",()=>{ try{ if(amHost) for(const c of hostConns.keys()) send(c,{t:"closed"}); }catch(e){} });
