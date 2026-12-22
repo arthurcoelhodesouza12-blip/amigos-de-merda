@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigos de Merda</title>
+<style>
+:root{--bg:#14110f;--card:#241d19;--ink:#f6efe6;--mut:#a89c90;--acc:#ff5a36;--acc2:#ffc233;--ok:#4cd07d;--line:#3a2f28}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;display:flex;justify-content:center}
+#app{width:100%;max-width:560px;padding:20px 16px 48px}
+h1{font-size:34px;line-height:1;margin:8px 0 4px;letter-spacing:-.5px}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);margin:0 0 22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#1b1613;color:var(--ink);font-size:18px}
+input[type=text]:focus{outline:2px solid var(--acc);border-color:transparent}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px 16px;font-weight:700;font-size:17px;color:#fff;background:var(--acc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.alt{background:#3a2f28}
+button.ghost{background:transparent;color:var(--mut);font-weight:500;font-size:14px;padding:8px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.stack>*+*{margin-top:10px}
+.code{font-size:44px;font-weight:900;letter-spacing:8px;text-align:center;color:var(--acc2);margin:4px 0}
+.hint{color:var(--mut);font-size:14px;text-align:center}
+.players{list-style:none;padding:0;margin:0}
+.players li{display:flex;align-items:center;justify-content:space-between;padding:11px 4px;border-bottom:1px solid var(--line);font-size:18px}
+.players li:last-child{border-bottom:0}
+.tag{font-size:12px;color:var(--mut);margin-left:8px}
+.pill{font-size:13px;padding:3px 9px;border-radius:99px;background:#3a2f28;color:var(--ink)}
+.pill.ok{background:rgba(76,208,125,.2);color:var(--ok)}
+.pill.sc{background:rgba(255,194,51,.18);color:var(--acc2)}
+.bigcard{background:linear-gradient(160deg,#ff5a36,#c72d12);border-radius:20px;padding:26px 20px;font-size:24px;font-weight:800;line-height:1.25;min-height:150px;display:flex;align-items:center;box-shadow:0 10px 30px rgba(255,90,54,.25);margin-bottom:6px}
+.round{color:var(--mut);font-size:13px;margin:6px 2px}
+.votebtn{width:100%;text-align:left;background:var(--card);border:2px solid var(--line);font-size:19px;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.votebtn.sel{border-color:var(--acc2);background:#33281f}
+.win{text-align:center;font-size:26px;font-weight:900;color:var(--acc2);margin:6px 0 2px}
+.crown{font-size:64px;text-align:center}
+.votes{font-size:15px;color:var(--mut)}.votes b{color:var(--ink)}
+.err{background:#4a1f17;color:#ffb4a3;border-radius:12px;padding:12px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:.95}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ---------- cartas (originais) ---------- */
+const CARDS = [
+"Quem é mais capaz de aparecer de pijama num casamento?",
+"Quem some do grupo e volta só pra pedir dinheiro emprestado?",
+"Quem vai ser preso por uma idiotice sem nem entender o motivo?",
+"Quem mandou áudio de 7 minutos pra falar nada?",
+"Quem escolheria o pior filme só pra contrariar todo mundo?",
+"Quem já fingiu que não viu a mensagem por três dias?",
+"Quem seria a primeira pessoa a morrer num filme de terror por curiosidade?",
+"Quem vai se casar três vezes e chorar em todas as festas?",
+"Quem rouba comida do prato dos outros e ainda reclama do tempero?",
+"Quem fala 'só mais um' e é o último a ir embora da festa?",
+"Quem tem mais chance de entrar no carro errado achando que é o Uber?",
+"Quem finge que entendeu a piada e ri meio segundo atrasado?",
+"Quem ia vender a alma ao diabo por um lanche?",
+"Quem salva o contato do crush com emoji e nome falso?",
+"Quem já mandou mensagem pra pessoa errada falando mal dela?",
+"Quem seria o pior sócio de qualquer negócio?",
+"Quem aparece de surpresa na hora de dividir a conta e diz 'eu só bebi água'?",
+"Quem ia ganhar um reality show só por causa das confusões?",
+"Quem tem o histórico de pesquisa mais perigoso?",
+"Quem é capaz de brigar com o GPS e perder?",
+"Quem vai chegar atrasado ao próprio velório?",
+"Quem usaria o nome do grupo inteiro pra escapar de uma multa?",
+"Quem já foi pego mentindo e insistiu na mentira?",
+"Quem ia dar spoiler de propósito e achar graça?",
+"Quem tem cara de quem tá com a vida sob controle, mas não tá?",
+"Quem seria o primeiro a delatar os amigos num interrogatório?",
+"Quem já passou vergonha em reunião com o microfone aberto?",
+"Quem ia ficar rico e esquecer de todo mundo?",
+"Quem tem mais fotos horríveis dos outros guardadas como chantagem?",
+"Quem é o rei ou rainha do 'depois eu te pago'?",
+"Quem ia responder 'tô chegando' ainda deitado na cama?",
+"Quem mais merece um tapa de leve só pelo jeito que falou?",
+"Quem seria capaz de fugir do país por causa de uma barata?",
+"Quem acorda de ressaca e promete que nunca mais, mas bebe no fim de semana?",
+"Quem tem a pior conta no banco e o melhor tênis?",
+"Quem ia aceitar um desafio idiota por R$ 20?",
+"Quem já terminou namoro por causa de um jogo?",
+"Quem escreve textão às 3 da manhã e apaga às 7?",
+"Quem seria expulso de um velório por rir na hora errada?",
+"Quem tem mais cara de golpista simpático?",
+"Quem vira outra pessoa quando bebe duas cervejas?",
+"Quem ia comer o último pedaço de pizza e jurar que não foi?",
+"Quem pega a parte mais interessante da história e estraga contando errado?",
+"Quem seria o pior companheiro de viagem?",
+"Quem ia ser cancelado na internet em menos de uma semana?",
+"Quem ficaria preso no elevador e começaria a cantar?",
+"Quem já inventou uma desculpa de família morta pra faltar?",
+"Quem é o mais carente do grupo e nega até o fim?",
+"Quem ia aparecer na TV por um motivo muito vergonhoso?",
+"Quem tem a risada mais estranha e a mais contagiante?",
+"Quem ia ser o primeiro a trair numa aposta de 'quem aguenta mais tempo sem celular'?",
+"Quem tem a coragem de comer qualquer coisa jogada no chão?",
+"Quem mais vive dando conselho amoroso e tem a vida amorosa uma bagunça?",
+"Quem ia pedir pra alguém buscar no aeroporto às 4 da manhã?",
+"Quem mais merece um prêmio de 'maior folgado do grupo'?",
+"Quem já escondeu um erro e deixou outra pessoa levar a culpa?",
+"Quem ia ganhar uma briga de bar só falando alto?",
+"Quem seria o pior segurança de balada?",
+"Quem ia ser o último a perceber que está sendo enganado?",
+"Quem manda figurinha pior que o assunto da conversa?",
+"Quem ia fingir que é rico em um encontro às cegas?",
+"Quem é capaz de jurar 'não vou chorar' e chorar no primeiro minuto de filme?",
+"Quem seria o primeiro a esquecer o aniversário de um amigo próximo?",
+"Quem ia abrir um negócio de brigadeiro e falir em dois meses?",
+"Quem tem mais cara de quem dá carona e cobra gasolina?",
+"Quem ia dormir no meio de uma festa e acordar com o rosto desenhado?",
+"Quem mais usa 'sou assim mesmo' pra justificar tudo?",
+"Quem ia beijar a pessoa errada num bloco de carnaval?",
+"Quem é o pior jogador de qualquer jogo, mas o mais competitivo?",
+"Quem ia ser pego fofocando justo com a pessoa errada do lado?",
+"Quem seria capaz de brigar por causa de um estacionamento?",
+"Quem já fingiu estar ocupado só pra não ajudar na mudança?",
+"Quem tem mais chance de virar influenciador de coisas inúteis?",
+"Quem ia ficar famoso por um vídeo vergonhoso feito por um amigo?"
+];
+/* ---------- utilidades ---------- */
+const $app = document.getElementById("app");
+const TARGET = 5, MAXP = 22;
+const LS = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function rid(){ return "p" + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
+function newCode(){ const a="ABCDEFGHJKLMNPQRSTUVWXYZ"; let s=""; for(let i=0;i<4;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for(const k in (attrs||{})){
+    const v = attrs[k];
+    if(k==="class") e.className=v; else if(k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if(k==="disabled"){ if(v) e.disabled=true; } else if(v!==false && v!=null) e.setAttribute(k,v);
+  }
+  for(const c of kids.flat()){ if(c==null||c===false) continue; e.append(c.nodeType?c:document.createTextNode(String(c))); }
+  return e;
+}
+let toastT;
+function toast(msg){
+  document.querySelectorAll(".toast").forEach(x=>x.remove());
+  const t=h("div",{class:"toast"},msg); document.body.append(t);
+  clearTimeout(toastT); toastT=setTimeout(()=>t.remove(),2800);
+}
+
+/* ---------- estado ----------
+   O anfitrião guarda o estado oficial (S) e manda uma cópia para todos a cada mudança.
+   Os outros só enviam pedidos: entrar, votar, sair. */
+const PID_TEST = new URLSearchParams(location.search).get("pid");   // só para testes automáticos
+const ME = {id:PID_TEST||LS.get("adm_id")||rid(), name:PID_TEST?"":(LS.get("adm_name")||"")};
+if(!PID_TEST) LS.set("adm_id", ME.id);
+let code=null, room=null, players={}, amHost=false, ws=null, serverConn=null;
+const hostConns = new Map();          // conexão -> id do jogador (só no anfitrião)
+let busy=false, homeError="";
+const isHost = () => amHost;
+
+function setMe(n){ ME.name=n.slice(0,16); LS.set("adm_name",ME.name); }
+function applyState(s){ room=s; players=s.players||{}; render(); }
+
+/* ---------- rede ----------
+   Todo mundo fala com o servidor (server.js) por WebSocket; ele repassa as mensagens
+   entre o anfitrião e os convidados. Assim a rede de cada um não importa. */
+const WS_URL = window.WS_OVERRIDE || (/^https?:$/.test(location.protocol) ? location.origin.replace(/^http/,"ws") : null);   // WS_OVERRIDE: só testes
+const guests = new Map();             // cid -> conexão virtual (só no anfitrião)
+let onWs = null;
+function wsOpen(){
+  return new Promise((res,rej)=>{
+    if(!WS_URL) return rej({type:"nourl"});
+    let w; try{ w=new WebSocket(WS_URL); }catch(e){ return rej({type:"socket-error"}); }
+    const t=setTimeout(()=>{ try{w.close()}catch(e){} rej({type:"timeout"}); },20000);
+    w.onopen=()=>{ clearTimeout(t); res(w); };
+    w.onerror=()=>{ clearTimeout(t); rej({type:"socket-error"}); };
+  });
+}
+function wsSend(o){ try{ if(ws&&ws.readyState===1) ws.send(JSON.stringify(o)); }catch(e){} }
+function bindWs(w){
+  ws=w;
+  w.onmessage=ev=>{ let m; try{ m=JSON.parse(ev.data); }catch(e){ return; } if(m&&onWs) onWs(m); };
+  w.onclose=()=>{ if(ws===w){ ws=null; if(code) leaveLocal("Perdi a conexão com o servidor. Entre de novo."); } };
+}
+function netErr(e){
+  const t=e&&e.type;
+  if(t==="nourl") return "Abra o jogo pelo link do site (não pelo arquivo baixado).";
+  if(t==="full") return "O servidor está cheio. Tente de novo em alguns minutos.";
+  if(t==="nohost") return "Sala não encontrada. Confira o código e se o anfitrião está com a sala aberta.";
+  return "Não consegui falar com o servidor. Se ele estava parado, pode levar um minuto para acordar: tente de novo.";
+}
+
+/* ----- anfitrião ----- */
+async function createRoom(name){
+  name=name.trim(); if(!name){ homeError="Digite seu nome."; return render(); }
+  setMe(name); busy=true; homeError=""; render();
+  let w=null;
+  try{
+    w=await wsOpen(); bindWs(w);
+    const c=await new Promise((res,rej)=>{
+      const t=setTimeout(()=>rej({type:"timeout"}),10000);
+      onWs=m=>{ if(m.op==="hosted"){ clearTimeout(t); res(m.code); } else if(m.op==="full"){ clearTimeout(t); rej({type:"full"}); } };
+      wsSend({op:"host"});
+    });
+    code=c; amHost=true; busy=false;
+    onWs=hostWs;
+    const S={host:ME.id, phase:"lobby", round:0, card:"", used:[], scores:{}, result:null, target:TARGET, players:{}};
+    S.players[ME.id]={name:ME.name, vote:null, offline:false};
+    room=S; players=S.players; render();
+  }catch(e){ try{w&&w.close()}catch(_){} ws=null; busy=false; homeError=netErr(e); render(); }
+}
+function hostWs(m){
+  if(m.op==="guest-open"){
+    const cid=m.cid;
+    guests.set(cid,{open:true, send:d=>wsSend({op:"to",cid,data:d}), close(){}});
+  }else if(m.op==="guest-msg"){
+    const conn=guests.get(m.cid); if(conn){ try{ hostMsg(conn,m.data); }catch(e){ console.error(e); } }
+  }else if(m.op==="guest-close"){
+    const conn=guests.get(m.cid); guests.delete(m.cid); if(conn) hostDrop(conn);
+  }
+}
+function send(conn,m){ try{ if(conn.open) conn.send(m); }catch(e){} }
+function hostMsg(conn,msg){
+  if(!msg||typeof msg!=="object") return;
+  const S=room;
+  if(msg.t==="join"){
+    const id=String(msg.id||"").slice(0,40), name=String(msg.name||"?").slice(0,16);
+    if(!id) return;
+    const ex=S.players[id];
+    if(!ex){
+      if(S.phase!=="lobby") return send(conn,{t:"deny",reason:"Essa partida já começou. Peça pra criar outra sala."});
+      if(Object.keys(S.players).length>=MAXP) return send(conn,{t:"deny",reason:"Sala cheia (máx. 22)."});
+      S.players[id]={name,vote:null,offline:false};
+    }else{ ex.name=name; ex.offline=false; }
+    hostConns.set(conn,id); commit(); return;
+  }
+  const pid=hostConns.get(conn); if(!pid||!S.players[pid]) return;
+  if(msg.t==="vote"){
+    if(S.phase==="vote" && S.players[msg.target]) S.players[pid].vote={round:S.round,target:msg.target};
+    commit();
+  }else if(msg.t==="leave"){
+    delete S.players[pid]; hostConns.delete(conn); try{conn.close()}catch(e){} commit();
+  }
+}
+function hostDrop(conn){
+  const pid=hostConns.get(conn); hostConns.delete(conn);
+  if(!pid||!room||!room.players[pid]) return;
+  // se a mesma pessoa já reconectou por outra conexão, não derruba
+  for(const v of hostConns.values()) if(v===pid) return;
+  if(room.phase==="lobby") delete room.players[pid]; else room.players[pid].offline=true;
+  commit();
+}
+function commit(){
+  hostCheck();
+  for(const conn of hostConns.keys()) send(conn,{t:"state",S:room});
+  applyState(room);
+}
+
+/* ----- convidado ----- */
+async function joinRoom(name,c){
+  name=name.trim(); c=(c||"").trim().toUpperCase();
+  if(!name){ homeError="Digite seu nome."; return render(); }
+  if(c.length!==4){ homeError="O código tem 4 letras."; return render(); }
+  setMe(name); busy=true; homeError=""; render();
+  let w=null;
+  try{
+    w=await wsOpen(); bindWs(w);
+    await new Promise((res,rej)=>{
+      const t=setTimeout(()=>rej({type:"timeout"}),10000);
+      onWs=m=>{ if(m.op==="joined"){ clearTimeout(t); res(); } else if(m.op==="nohost"||m.op==="full"){ clearTimeout(t); rej({type:m.op}); } };
+      wsSend({op:"join",code:c});
+    });
+    const conn={open:true, send:d=>wsSend({op:"msg",data:d}), close(){}};
+    let first=true;
+    const result=await new Promise((res)=>{
+      const t=setTimeout(()=>res({deny:"A sala não respondeu."}),8000);
+      onWs=m=>{
+        if(m.op==="host-closed"){ clearTimeout(t); if(code) leaveLocal("A sala foi encerrada."); else res({deny:"A sala foi encerrada."}); return; }
+        if(m.op!=="data"||!m.data||typeof m.data!=="object") return;
+        const d=m.data;
+        if(d.t==="deny"){ clearTimeout(t); res({deny:d.reason}); }
+        else if(d.t==="state"){ if(first){ first=false; clearTimeout(t); res({ok:true}); } applyState(d.S); }
+        else if(d.t==="closed"){ leaveLocal("A sala foi encerrada."); }
+      };
+      conn.send({t:"join",id:ME.id,name:ME.name});
+    });
+    if(result.deny){ try{w.close()}catch(e){} ws=null; busy=false; homeError=result.deny; return render(); }
+    serverConn=conn; code=c; amHost=false; busy=false; render();
+  }catch(e){ try{w&&w.close()}catch(_){} ws=null; busy=false; homeError=netErr(e); render(); }
+}
+
+/* ----- comum ----- */
+function leaveLocal(msg){
+  try{ if(amHost) for(const conn of hostConns.keys()) send(conn,{t:"closed"}); }catch(e){}
+  const w=ws; ws=null; onWs=null; setTimeout(()=>{ try{w&&w.close()}catch(e){} },120);
+  serverConn=null; hostConns.clear(); guests.clear(); code=null; room=null; players={}; amHost=false;
+  homeError=msg||""; render();
+}
+function leave(){
+  if(!amHost&&serverConn) send(serverConn,{t:"leave"});
+  // pequeno atraso pra mensagem sair antes de destruir a conexão
+  setTimeout(()=>leaveLocal(""),amHost?0:80);
+}
+const ids = () => Object.keys(players).sort((a,b)=>(players[a].name||"").localeCompare(players[b].name||"","pt-BR")||a.localeCompare(b));
+const nameOf = id => (players[id]&&players[id].name) || "(saiu)";
+
+/* ---------- regras (só o anfitrião roda) ---------- */
+function startGame(){ if(ids().length<3) return toast("Precisa de pelo menos 3 jogadores."); nextRound(); }
+function nextRound(){
+  if(!amHost) return;
+  const S=room; let used=(S.used||[]).slice();
+  let pool=CARDS.map((_,i)=>i).filter(i=>!used.includes(i));
+  if(!pool.length){ pool=CARDS.map((_,i)=>i); used=[]; }
+  const idx=pool[Math.floor(Math.random()*pool.length)];
+  Object.assign(S,{phase:"vote", round:(S.round||0)+1, card:CARDS[idx], used:used.concat(idx), result:null});
+  commit();
+}
+function vote(target){
+  if(amHost){ if(room.phase==="vote"&&players[target]){ room.players[ME.id].vote={round:room.round,target}; commit(); } }
+  else if(serverConn) send(serverConn,{t:"vote",target});
+}
+function onlineIds(){ return ids().filter(id=>!players[id].offline); }
+function allVoted(){
+  const list=onlineIds(); if(!list.length) return false;
+  return list.every(id=>{ const v=players[id].vote; return v&&v.round===room.round&&players[v.target]; });
+}
+function hostCheck(){
+  if(!amHost||!room||room.phase!=="vote") return;
+  if(allVoted()) doReveal();
+}
+function doReveal(){
+  const S=room, tally={}, votes={};
+  ids().forEach(id=>{ const v=S.players[id].vote; if(v&&v.round===S.round&&S.players[v.target]){ votes[id]=v.target; tally[v.target]=(tally[v.target]||0)+1; } });
+  const max=Math.max(0,...Object.values(tally));
+  const winners=max>0?Object.keys(tally).filter(k=>tally[k]===max):[];
+  winners.forEach(w=>S.scores[w]=(S.scores[w]||0)+1);
+  const over=Object.values(S.scores).some(n=>n>=TARGET);
+  S.phase=over?"end":"reveal"; S.result={tally,votes,winners};
+}
+function revealNow(){ if(amHost&&room.phase==="vote"){ doReveal(); commit(); } }
+function playAgain(){
+  if(!amHost) return;
+  Object.assign(room,{phase:"lobby",round:0,card:"",used:[],scores:{},result:null});
+  Object.values(room.players).forEach(p=>p.vote=null);
+  commit();
+}
+
+/* ---------- telas ---------- */
+function homeView(){
+  const nameIn=h("input",{type:"text",id:"nm",maxlength:"16",placeholder:"Como te chamam?",value:ME.name,autocomplete:"off"});
+  const codeIn=h("input",{type:"text",id:"cd",maxlength:"4",placeholder:"CÓDIGO",autocapitalize:"characters",autocomplete:"off",style:"text-transform:uppercase;letter-spacing:6px;text-align:center"});
+  return h("div",{},
+    h("h1",{},"Amigos de ",h("span",{},"Merda")," 💩"),
+    h("p",{class:"sub"},"Quem aqui é mais capaz de…? Todo mundo vota ao mesmo tempo. Quem juntar 5 cartas é o Amigo de Merda."),
+    homeError&&h("div",{class:"err"},homeError),
+    h("div",{class:"panel stack"},
+      h("div",{},h("label",{for:"nm"},"Seu nome"),nameIn),
+      h("button",{disabled:busy,onclick:()=>createRoom(nameIn.value)},busy?"Aguarde...":"Criar sala nova")),
+    h("div",{class:"panel stack"},
+      h("div",{},h("label",{for:"cd"},"Entrar numa sala"),codeIn),
+      h("button",{class:"alt",disabled:busy,onclick:()=>joinRoom(nameIn.value,codeIn.value)},"Entrar")),
+    h("p",{class:"hint"},"3 a 22 jogadores · cada um joga no seu celular ou PC · sem cadastro"),
+    h("p",{class:"hint"},"O anfitrião precisa manter a aba aberta durante a partida.")
+  );
+}
+function playerList(extra){
+  return h("ul",{class:"players"}, ids().map(id=>h("li",{},
+    h("span",{},nameOf(id), id===room.host&&h("span",{class:"tag"},"anfitrião"), id===ME.id&&h("span",{class:"tag"},"você"), players[id].offline&&h("span",{class:"tag"},"desconectado")),
+    extra?extra(id):null)));
+}
+function lobbyView(){
+  const n=ids().length;
+  return h("div",{},
+    h("h1",{},"Sala de ",h("span",{},"espera")),
+    h("p",{class:"sub"},"Mande o código pros amigos entrarem neste mesmo site."),
+    h("div",{class:"panel"},h("div",{class:"hint"},"Código da sala"),h("div",{class:"code"},code)),
+    h("div",{class:"panel"},h("div",{class:"round"},n+" jogador"+(n===1?"":"es")),playerList()),
+    isHost()
+      ? h("button",{style:"width:100%",disabled:n<3,onclick:startGame},n<3?"Precisa de 3 ou mais":"Começar o jogo")
+      : h("p",{class:"hint"},"Esperando o anfitrião começar…"),
+    h("button",{class:"ghost",onclick:leave},isHost()?"Encerrar sala":"Sair")
+  );
+}
+function scoreBadge(id){ const s=(room.scores||{})[id]||0; return h("span",{class:"pill sc"},"🃏 "+s+"/"+TARGET); }
+function voteView(){
+  const my=players[ME.id]&&players[ME.id].vote;
+  const mine=my&&my.round===room.round?my.target:null;
+  const n=ids().length, done=ids().filter(id=>{const v=players[id].vote;return v&&v.round===room.round;}).length;
+  return h("div",{},
+    h("div",{class:"round"},"Rodada "+room.round+" · sala "+code+" · votaram "+done+"/"+n),
+    h("div",{class:"bigcard"},room.card),
+    h("p",{class:"hint",style:"margin:10px 0"},mine?"Voto dado. Dá pra trocar até todo mundo votar.":"Toque em quem você escolhe:"),
+    h("div",{class:"stack"}, ids().map(id=>h("button",{class:"votebtn"+(mine===id?" sel":""),onclick:()=>vote(id)},
+      h("span",{},nameOf(id)+(id===ME.id?" (você)":"")),
+      h("span",{},scoreBadge(id),players[id].vote&&players[id].vote.round===room.round?h("span",{class:"pill ok",style:"margin-left:6px"},"✓"):null)))),
+    isHost()&&h("button",{class:"alt",style:"width:100%;margin-top:14px",onclick:revealNow},"Revelar agora"),
+    h("button",{class:"ghost",onclick:leave},isHost()?"Encerrar sala":"Sair")
+  );
+}
+function resultBlock(){
+  const r=room.result||{tally:{},votes:{},winners:[]};
+  const lines=ids().filter(id=>r.votes&&r.votes[id]).map(id=>h("div",{class:"votes"},h("b",{},nameOf(id))," → ",nameOf(r.votes[id])));
+  return h("div",{},
+    h("div",{class:"bigcard"},room.card),
+    r.winners.length
+      ? h("div",{},h("div",{class:"win"},r.winners.map(nameOf).join(" e ")),h("p",{class:"hint",style:"margin-top:0"},r.winners.length>1?"empataram e levam a carta":"leva a carta ("+(r.tally[r.winners[0]])+" voto"+(r.tally[r.winners[0]]>1?"s":"")+")"))
+      : h("p",{class:"hint"},"Ninguém votou. Ninguém leva a carta."),
+    h("div",{class:"panel"},lines),
+    h("div",{class:"panel"},h("div",{class:"round"},"Placar"),playerList(scoreBadge))
+  );
+}
+function revealView(){
+  return h("div",{},
+    h("div",{class:"round"},"Rodada "+room.round+" · resultado"),
+    resultBlock(),
+    isHost()?h("button",{style:"width:100%",onclick:nextRound},"Próxima rodada"):h("p",{class:"hint"},"Esperando o anfitrião…"),
+    h("button",{class:"ghost",onclick:leave},isHost()?"Encerrar sala":"Sair")
+  );
+}
+function endView(){
+  const sc=room.scores||{}, max=Math.max(0,...Object.values(sc));
+  const losers=Object.keys(sc).filter(k=>sc[k]===max);
+  return h("div",{},
+    h("div",{class:"crown"},"👑💩"),
+    h("div",{class:"win"},"O Amigo de Merda é "+losers.map(nameOf).join(" e ")+"!"),
+    h("p",{class:"hint"},"Juntou "+max+" cartas. Parabéns, a gente te ama."),
+    resultBlock(),
+    isHost()?h("button",{style:"width:100%",onclick:playAgain},"Jogar de novo"):h("p",{class:"hint"},"Esperando o anfitrião…"),
+    h("button",{class:"ghost",onclick:leave},isHost()?"Encerrar sala":"Sair")
+  );
+}
+function render(){
+  const active=document.activeElement;
+  if(!code){
+    if(active&&active.tagName==="INPUT"&&$app.contains(active)&&!homeError&&!busy) return;
+    $app.replaceChildren(homeView()); return;
+  }
+  if(!room){ $app.replaceChildren(h("div",{},h("h1",{},"Conectando…"))); return; }
+  const view = room.phase==="lobby"?lobbyView():room.phase==="vote"?voteView():room.phase==="reveal"?revealView():endView();
+  $app.replaceChildren(view);
+}
+window.addEventListener("beforeunload",()=>{ try{ if(amHost) for(const c of hostConns.keys()) send(c,{t:"closed"}); }catch(e){} });
+render();
+
+</script>
+</body>
+</html>
